@@ -1,0 +1,15 @@
+{
+  "name": "supreme-rubber",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Supreme Rubber machine monitoring - React client + Express API served as one service",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "build": "npm ci --prefix server && npm ci --prefix client && npm run build --prefix client",
+    "start": "npm start --prefix server",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client"
+  }
+}

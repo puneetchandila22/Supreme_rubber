@@ -5,8 +5,8 @@
   "description": "Read-only monitoring API for Supreme Rubber machines (MongoDB collections: machines, telemetries)",
   "main": "src/index.js",
   "scripts": {
-    "dev": "node --watch src/index.js",
-    "start": "node src/index.js"
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js"
   },
   "license": "ISC",
   "dependencies": {
