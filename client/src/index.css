@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #1c6ea4;
+  --color-brand-light: #1c6ea4;
+  --color-ink: #12263a;
+  --color-muted: #5b7186;
+  --color-panel: #ffffff;
+  --color-edge: rgba(28, 110, 164, 0.16);
+  --color-run: #059669;
+  --color-idle: #d97706;
+  --color-off: #64748b;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-[#eef3f9] font-sans text-ink antialiased;
+  background-image:
+    radial-gradient(1100px 550px at 85% -10%, rgba(28, 110, 164, 0.1), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(28, 110, 164, 0.07), transparent 55%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* Reusable surfaces */
+.panel {
+  @apply rounded-2xl border border-edge bg-panel/90 shadow-[0_8px_28px_rgba(28,72,120,0.08)] backdrop-blur-sm;
+}
+
+.chip {
+  @apply inline-flex items-center gap-1.5 rounded-md border border-edge bg-brand/[0.06] px-2 py-0.5 text-[11px] font-medium tracking-wide text-muted;
+}
+
+.section-title {
+  @apply text-[11px] font-semibold uppercase tracking-[0.16em] text-muted;
+}
+
+/* Very light blue-grey fill for inner tiles / cells */
+.tile {
+  @apply bg-[#eef4fb];
+}
+
+/* Fine blueprint grid used behind machine illustrations (rendered on a dark box) */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(148, 183, 220, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 183, 220, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Diagonal stripes for "ongoing" timeline segments */
+.striped {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.35) 0 5px,
+    transparent 5px 10px
+  );
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(28, 110, 164, 0.22);
+  border-radius: 8px;
+  border: 2px solid #eef3f9;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(28, 110, 164, 0.38);
+}
